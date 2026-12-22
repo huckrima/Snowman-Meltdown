@@ -29,16 +29,15 @@ def new_game():
     while True:
         ask_for_new_game = input("Wanna play again? (Y/N) ").lower()
         if ask_for_new_game == "y":
-            play_game()
-            break
+            return True
         elif ask_for_new_game == "n":
             print("Bye.")
-            break
+            return False
         else:
             print("Please enter Y or N.")
 
 
-def play_game():
+def play_round():
     secret_word = get_random_word()
     guessed_letters = []
     mistakes = 0
@@ -49,7 +48,7 @@ def play_game():
     while mistakes < MAX_MISTAKES and not check_win(secret_word, guessed_letters):
         guess = input("Guess a letter: ").lower()
 
-        if len(guess) != 1:
+        if len(guess) != 1 or not guess.isalpha():
             print("Please enter a single letter.")
             continue
 
@@ -72,5 +71,11 @@ def play_game():
     else:
         print(STAGES[-1])
         print(f"Snowman melted! The word was: {secret_word}")
-    new_game()
+
+
+def play_game():
+    while True:
+        play_round()
+        if not new_game():
+            break
 
